@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Marwa Sfaxi | L'Art du Sourire</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            black: '#050505',
+                            charcoal: '#121212',
+                            gold: '#D4AF37',
+                            goldLight: '#F1D885',
+                            glass: 'rgba(255, 255, 255, 0.05)'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    
+    <style>
+        body { background-color: #050505; color: #f3f4f6; overflow-x: hidden; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+        /* Selection Color */
+        ::selection { background: #D4AF37; color: #000; }
+        
+        .gold-glow { text-shadow: 0px 0px 20px rgba(212, 175, 55, 0.3); }
+    </style>
+</head>
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { motion, useScroll, useTransform, useInView } = window.Motion;
+
+        // --- COMPONENTS ---
+
+        // 1. NAVIGATION
+        const Navbar = () => (
+            <motion.nav 
+                initial={{ y: -100 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 py-6 md:px-12 backdrop-blur-md bg-luxury-black/30 border-b border-white/5"
+            >
+                <div className="text-xl font-serif tracking-widest text-white">
+                    DR. SFAXI<span className="text-luxury-gold">.</span>
+                </div>
+                <a href="#contact" className="hidden md:block px-6 py-2 border border-luxury-gold text-luxury-gold hover:bg-luxury-gold hover:text-black transition-all duration-300 uppercase text-xs tracking-[0.2em]">
+                    Rendez-vous VIP
+                </a>
+            </motion.nav>
+        );
+
+        // 2. HERO SECTION
+        const Hero = () => {
+            return (
+                <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
+                    {/* Background Image with Dark Overlay */}
+                    <div className="absolute inset-0 z-0">
+                        <img 
+                            src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=2574&auto=format&fit=crop" 
+                            alt="Luxury Smile" 
+                            className="w-full h-full object-cover opacity-40 grayscale hover:grayscale-0 transition-all duration-[2s]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-luxury-black via-luxury-black/50 to-transparent"></div>
+                    </div>
+
+                    <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                        <motion.h2 
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.5, duration: 1 }}
+                            className="text-luxury-gold text-xs md:text-sm tracking-[0.4em] uppercase mb-4"
+                        >
+                            Houmt Souk • Djerba
+                        </motion.h2>
+                        <motion.h1 
+                            initial={{ opacity: 0, y: 50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.8, duration: 1 }}
+                            className="font-serif text-5xl md:text-8xl text-white mb-6 leading-tight gold-glow"
+                        >
+                            L'Art du <br/><span className="italic text-luxury-gold">Sourire</span>
+                        </motion.h1>
+                        <motion.p 
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 1.2, duration: 1 }}
+                            className="font-sans text-gray-400 text-sm md:text-lg max-w-lg mx-auto leading-relaxed mb-10"
+                        >
+                            Cabinet Dentaire Dr. Marwa Sfaxi. <br/>
+                            Là où l'excellence médicale rencontre l'esthétique de luxe.
+                        </motion.p>
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ delay: 1.5, duration: 0.5 }}
+                        >
+                            <a href="#services" className="group relative inline-flex items-center justify-center px-8 py-3 overflow-hidden font-medium tracking-tighter text-white bg-luxury-gold/10 rounded-full border border-luxury-gold/30 hover:bg-luxury-gold hover:text-black transition-all duration-500">
+                                <span className="absolute w-0 h-0 transition-all duration-500 ease-out bg-luxury-gold rounded-full group-hover:w-56 group-hover:h-56"></span>
+                                <span className="relative font-serif tracking-widest text-xs uppercase">Découvrir l'Expérience</span>
+                            </a>
+                        </motion.div>
+                    </div>
+
+                    {/* Scroll Indicator */}
+                    <motion.div 
+                        initial={{ opacity: 0 }} 
+                        animate={{ opacity: 1 }} 
+                        transition={{ delay: 2, duration: 1 }}
+                        className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2"
+                    >
+                        <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-luxury-gold to-transparent"></div>
+                    </motion.div>
+                </section>
+            );
+        };
+
+        // 3. SERVICES SECTION
+        const ServiceCard = ({ title, num, desc, img }) => {
+            return (
+                <motion.div 
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                    className="group relative h-[500px] border-r border-white/10 overflow-hidden cursor-pointer"
+                >
+                    <div className="absolute inset-0 bg-cover bg-center transition-all duration-700 filter grayscale group-hover:grayscale-0 group-hover:scale-110" 
+                         style={{ backgroundImage: `url(${img})` }}></div>
+                    <div className="absolute inset-0 bg-black/60 group-hover:bg-black/30 transition-all duration-500"></div>
+                    
+                    <div className="absolute bottom-0 left-0 p-8 w-full">
+                        <div className="text-luxury-gold text-xs mb-2 font-mono">0{num}</div>
+                        <h3 className="font-serif text-3xl text-white mb-2 italic group-hover:translate-x-2 transition-transform duration-500">{title}</h3>
+                        <p className="text-gray-400 text-xs font-sans max-w-[200px] opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                            {desc}
+                        </p>
+                    </div>
+                </motion.div>
+            )
+        }
+
+        const Services = () => (
+            <section id="services" className="bg-luxury-black py-20 border-t border-white/5">
+                <div className="grid grid-cols-1 md:grid-cols-3">
+                    <ServiceCard 
+                        num="1" 
+                        title="Éclat & Blancheur" 
+                        desc="Blanchiment dentaire au laser. Résultats spectaculaires en une séance."
+                        img="https://images.unsplash.com/photo-1571772996211-2f02c9727629?q=80&w=2670&auto=format&fit=crop"
+                    />
+                    <ServiceCard 
+                        num="2" 
+                        title="Facettes Céramiques" 
+                        desc="Le secret du sourire 'Hollywood'. Conception sur mesure."
+                        img="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2668&auto=format&fit=crop"
+                    />
+                    <ServiceCard 
+                        num="3" 
+                        title="Soins de Précision" 
+                        desc="Traitement sans douleur. Technologie de pointe pour votre santé."
+                        img="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?q=80&w=2670&auto=format&fit=crop"
+                    />
+                </div>
+            </section>
+        );
+
+        // 4. LOCATION / TRUST
+        const Location = () => (
+            <section className="py-24 px-6 md:px-12 bg-luxury-charcoal relative overflow-hidden">
+                <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+                    <motion.div 
+                        initial={{ opacity: 0, x: -50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8 }}
+                        className="w-full md:w-1/2"
+                    >
+                        <h4 className="text-luxury-gold tracking-[0.2em] text-xs uppercase mb-4">L'Adresse</h4>
+                        <h2 className="font-serif text-4xl md:text-5xl text-white mb-8">Houmt Souk.<br/>En face du <span className="italic text-gray-500">Lycée Technique.</span></h2>
+                        <div className="space-y-6 font-sans text-gray-400 font-light">
+                            <p className="flex items-center gap-4"><span className="w-12 h-[1px] bg-luxury-gold"></span> Rue du dispensaire</p>
+                            <p className="flex items-center gap-4"><span className="w-12 h-[1px] bg-luxury-gold"></span> Lun - Ven: 08:30 - 15:30</p>
+                            <p className="flex items-center gap-4"><span className="w-12 h-[1px] bg-luxury-gold"></span> Sam: 08:30 - 14:30</p>
+                        </div>
+                    </motion.div>
+                    
+                    <motion.div 
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.8 }}
+                        className="w-full md:w-1/2 h-[400px] bg-gray-900 border border-white/10 relative group"
+                    >
+                        {/* Fake Map Visual for Demo */}
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3278.4876798406283!2d10.857644275747683!3d33.87834777322301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13aaa52f20387e6d%3A0xb3664d47c4568b2!2sLyc%C3%A9e%20Technique%20Houmt%20Souk!5e0!3m2!1sen!2stn!4v1705834000000!5m2!1sen!2stn" 
+                            width="100%" 
+                            height="100%" 
+                            style={{border:0, filter: 'invert(90%) hue-rotate(180deg)'}} 
+                            allowFullScreen="" 
+                            loading="lazy">
+                        </iframe>
+                        <div className="absolute inset-0 pointer-events-none border border-luxury-gold/20"></div>
+                    </motion.div>
+                </div>
+            </section>
+        );
+
+        // 5. CONTACT FORM (Using your Key)
+        const Contact = () => (
+            <section id="contact" className="py-24 bg-luxury-black relative">
+                <div className="max-w-2xl mx-auto px-6">
+                    <div className="text-center mb-16">
+                        <span className="text-luxury-gold text-xs tracking-[0.3em] uppercase">Consultation</span>
+                        <h2 className="font-serif text-4xl text-white mt-4 italic">Votre transformation commence ici.</h2>
+                    </div>
+
+                    <form action="https://api.web3forms.com/submit" method="POST" className="space-y-8">
+                        {/* Hidden Access Key */}
+                        <input type="hidden" name="access_key" value="2d33b836-9e9d-46cc-8026-738cb7bb70e0" />
+                        <input type="checkbox" name="botcheck" className="hidden" style={{display: 'none'}} />
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div className="relative">
+                                <input type="text" name="name" required placeholder="Votre Nom" 
+                                    className="w-full bg-transparent border-b border-white/20 py-4 text-white focus:outline-none focus:border-luxury-gold transition-colors font-sans font-light placeholder-gray-600" />
+                            </div>
+                            <div className="relative">
+                                <input type="email" name="email" required placeholder="Email" 
+                                    className="w-full bg-transparent border-b border-white/20 py-4 text-white focus:outline-none focus:border-luxury-gold transition-colors font-sans font-light placeholder-gray-600" />
+                            </div>
+                        </div>
+
+                        <div className="relative">
+                            <input type="text" name="phone" placeholder="Numéro de téléphone" 
+                                className="w-full bg-transparent border-b border-white/20 py-4 text-white focus:outline-none focus:border-luxury-gold transition-colors font-sans font-light placeholder-gray-600" />
+                        </div>
+
+                        <div className="relative">
+                            <textarea name="message" required placeholder="Comment pouvons-nous vous aider ?" rows="3"
+                                className="w-full bg-transparent border-b border-white/20 py-4 text-white focus:outline-none focus:border-luxury-gold transition-colors font-sans font-light placeholder-gray-600 resize-none"></textarea>
+                        </div>
+
+                        <div className="pt-8 text-center">
+                            <button type="submit" className="bg-luxury-gold text-luxury-black px-12 py-4 font-serif uppercase tracking-widest text-sm hover:bg-white transition-all duration-300">
+                                Confirmer la demande
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        );
+
+        // 6. FOOTER
+        const Footer = () => (
+            <footer className="bg-black py-12 border-t border-white/5 text-center">
+                <p className="text-luxury-gold font-serif text-xl mb-4">Dr. Marwa Sfaxi</p>
+                <div className="text-gray-600 text-xs font-sans tracking-widest uppercase space-x-6">
+                    <span>28 711 171</span>
+                    <span>•</span>
+                    <span>75 651 259</span>
+                </div>
+                <p className="text-gray-800 text-[10px] mt-8 uppercase tracking-widest">Designed in Djerba</p>
+            </footer>
+        );
+
+        // APP ASSEMBLY
+        const App = () => {
+            return (
+                <div className="antialiased">
+                    <Navbar />
+                    <Hero />
+                    <Services />
+                    <Location />
+                    <Contact />
+                    <Footer />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
